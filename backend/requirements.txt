@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+motor
+python-dotenv
+pydantic
+langchain
+langgraph
+langchain-openai
+google-genai
+httpx
+aiosqlite
+openai>=1.40.0
+pypdf
+scikit-learn
+python-jose[cryptography]
+passlib[bcrypt]

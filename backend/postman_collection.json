@@ -1,0 +1,55 @@
+{
+  "info": {
+    "name": "Campus Admin Agent",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:8000/health",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "8000",
+          "path": ["health"]
+        }
+      }
+    },
+    {
+      "name": "Create student",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alice\",\n  \"student_id\": \"S100\",\n  \"department\": \"CS\",\n  \"email\": \"alice@example.com\"\n}"
+        },
+        "url": {"raw": "http://localhost:8000/students", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["students"]}
+      }
+    },
+    {
+      "name": "Get students",
+      "request": {"method": "GET", "url": {"raw": "http://localhost:8000/students", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["students"]}}
+    },
+    {
+      "name": "Get student by id",
+      "request": {"method": "GET", "url": {"raw": "http://localhost:8000/students/S100", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["students", "S100"]}}
+    },
+    {
+      "name": "Chat (non-stream)",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"session_id\": \"sess1\",\n  \"message\": \"How many students are there?\"\n}"},
+        "url": {"raw": "http://localhost:8000/chat", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["chat"]}
+      }
+    },
+    {
+      "name": "Analytics",
+      "request": {"method": "GET", "url": {"raw": "http://localhost:8000/analytics", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["analytics"]}}
+    }
+  ]
+}
