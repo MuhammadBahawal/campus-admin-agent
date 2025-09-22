@@ -131,13 +131,20 @@ async def start_cli_thread():
             except Exception as e:
                 print("Failed to schedule command:", e)
 
-    t = Thread(target=_cli_loop, args=(loop,), daemon=True)
-    t.start()
+    # Gate the CLI thread behind an env flag to avoid stdin issues in some environments
+    if os.getenv("ENABLE_CLI", "0").strip().lower() in {"1", "true", "yes"}:
+        t = Thread(target=_cli_loop, args=(loop,), daemon=True)
+        t.start()
 
 
 @app.get("/health")
 async def health():
     return {"status": "ok"}
+
+
+@app.get("/")
+async def root():
+    return {"ok": True, "app": "Campus Admin Agent", "version": 1}
 
 
 # ---------- Auth ----------

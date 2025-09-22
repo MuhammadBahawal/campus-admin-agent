@@ -27,7 +27,13 @@ export default function LoginPage() {
       const text = await res.text()
       if (!res.ok) {
         let msg = 'Request failed'
-        try { const j = JSON.parse(text); msg = j?.detail || msg } catch (_) { msg = text || msg }
+        try {
+          const j = JSON.parse(text)
+          const d = j?.detail ?? j?.message ?? j?.error ?? j
+          msg = typeof d === 'string' ? d : JSON.stringify(d)
+        } catch (_) {
+          msg = text || msg
+        }
         throw new Error(msg)
       }
       const json = text ? JSON.parse(text) : {}
